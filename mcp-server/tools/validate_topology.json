@@ -1,0 +1,23 @@
+{
+  "name": "validate_topology",
+  "description": "拓扑验证，检查多边形要素的拓扑规则（无效几何、重叠、缝隙、碎屑等）。",
+  "inputSchema": {
+    "properties": {
+      "shp_path": {
+        "description": "输入Shapefile路径",
+        "type": "string"
+      },
+      "rules": {
+        "description": "拓扑规则列表，可选: 'must_be_valid', 'no_overlaps', 'no_gaps', 'no_slivers', 'no_self_intersect'",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "shp_path"
+    ],
+    "type": "object"
+  }
+}

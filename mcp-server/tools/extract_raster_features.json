@@ -1,0 +1,27 @@
+{
+  "name": "extract_raster_features",
+  "description": "从遥感影像栅格中提取光谱特征。基础模式提取NDVI/NDWI/NDBI等7维特征；增强模式提取23维RGB统计特征（均值、标准差、比值、纹理等）。",
+  "inputSchema": {
+    "properties": {
+      "raster_path": {
+        "description": "栅格影像路径（.tif文件）",
+        "type": "string"
+      },
+      "shp_path": {
+        "description": "矢量图斑Shapefile路径（每个图斑提取特征）",
+        "type": "string"
+      },
+      "mode": {
+        "description": "提取模式",
+        "enum": ["basic", "enhanced"],
+        "type": "string"
+      },
+      "bands": {
+        "description": "基础模式下的波段数（默认4）",
+        "type": "integer"
+      }
+    },
+    "required": ["raster_path", "shp_path", "mode"],
+    "type": "object"
+  }
+}

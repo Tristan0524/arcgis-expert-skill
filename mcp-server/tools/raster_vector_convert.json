@@ -1,0 +1,30 @@
+{
+  "name": "raster_vector_convert",
+  "description": "栅格与矢量互转，支持栅格转多边形和多边形转栅格。",
+  "inputSchema": {
+    "properties": {
+      "input_path": {
+        "description": "输入文件路径",
+        "type": "string"
+      },
+      "output_path": {
+        "description": "输出文件路径",
+        "type": "string"
+      },
+      "direction": {
+        "description": "转换方向，'raster_to_vector' 或 'vector_to_raster'",
+        "type": "string",
+        "default": "raster_to_vector"
+      },
+      "params": {
+        "description": "额外参数: raster_to_vector-{field_name}, vector_to_raster-{value_field,template_raster}",
+        "type": "object"
+      }
+    },
+    "required": [
+      "input_path",
+      "output_path"
+    ],
+    "type": "object"
+  }
+}

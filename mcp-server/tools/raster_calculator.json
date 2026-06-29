@@ -1,0 +1,29 @@
+{
+  "name": "raster_calculator",
+  "description": "栅格计算器（地图代数），对多个栅格执行数学表达式运算。表达式中使用 r1, r2 等变量名引用栅格。",
+  "inputSchema": {
+    "properties": {
+      "raster_paths": {
+        "description": "输入栅格文件路径列表",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "expression": {
+        "description": "代数表达式，如 '(r1 + r2) / 2'",
+        "type": "string"
+      },
+      "output_path": {
+        "description": "输出栅格文件路径",
+        "type": "string"
+      }
+    },
+    "required": [
+      "raster_paths",
+      "expression",
+      "output_path"
+    ],
+    "type": "object"
+  }
+}

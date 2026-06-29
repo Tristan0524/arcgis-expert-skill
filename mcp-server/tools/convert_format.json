@@ -1,0 +1,30 @@
+{
+  "name": "convert_format",
+  "description": "地理数据格式转换，支持Shapefile/GeoJSON/GeoPackage/KML/CSV互转。",
+  "inputSchema": {
+    "properties": {
+      "input_path": {
+        "description": "输入文件路径",
+        "type": "string"
+      },
+      "output_path": {
+        "description": "输出文件路径",
+        "type": "string"
+      },
+      "target_format": {
+        "description": "目标格式，可选 'geojson', 'shapefile', 'gpkg', 'kml', 'csv'",
+        "type": "string"
+      },
+      "extra_params": {
+        "description": "额外参数: csv-{x_field,y_field,crs}, gpkg-{layer_name}",
+        "type": "object"
+      }
+    },
+    "required": [
+      "input_path",
+      "output_path",
+      "target_format"
+    ],
+    "type": "object"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "overlay_with_fallback",
+  "description": "执行空间叠置分析，支持3级回退策略：标准叠置 → 缓冲区叠置 → 逐要素保守叠置。适用于拓扑错误导致标准叠置失败的场景。",
+  "inputSchema": {
+    "properties": {
+      "shp1_path": {
+        "description": "第一个Shapefile路径（主数据层）",
+        "type": "string"
+      },
+      "shp2_path": {
+        "description": "第二个Shapefile路径（叠置层/边界层）",
+        "type": "string"
+      },
+      "how": {
+        "description": "叠置方法",
+        "enum": ["intersection", "union", "difference"],
+        "type": "string"
+      },
+      "output_path": {
+        "description": "输出Shapefile路径",
+        "type": "string"
+      }
+    },
+    "required": ["shp1_path", "shp2_path", "how", "output_path"],
+    "type": "object"
+  }
+}

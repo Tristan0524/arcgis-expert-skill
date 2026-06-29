@@ -1,0 +1,31 @@
+{
+  "name": "closest_facility",
+  "description": "最近设施分析，查找每个事件点最近的设施点。",
+  "inputSchema": {
+    "properties": {
+      "lines_shp": {
+        "description": "线要素Shapefile路径（构建网络图）",
+        "type": "string"
+      },
+      "incidents_shp": {
+        "description": "事件点Shapefile路径",
+        "type": "string"
+      },
+      "facilities_shp": {
+        "description": "设施点Shapefile路径",
+        "type": "string"
+      },
+      "k": {
+        "description": "查找最近设施数量（默认1）",
+        "type": "integer",
+        "default": 1
+      }
+    },
+    "required": [
+      "lines_shp",
+      "incidents_shp",
+      "facilities_shp"
+    ],
+    "type": "object"
+  }
+}

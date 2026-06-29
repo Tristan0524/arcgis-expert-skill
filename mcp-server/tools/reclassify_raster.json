@@ -1,0 +1,26 @@
+{
+  "name": "reclassify_raster",
+  "description": "栅格重分类，按照分类表将栅格值重新映射。",
+  "inputSchema": {
+    "properties": {
+      "raster_path": {
+        "description": "输入栅格文件路径",
+        "type": "string"
+      },
+      "class_table": {
+        "description": "分类映射表，如 {\"1\": 10, \"2\": 20} 或范围映射",
+        "type": "object"
+      },
+      "output_path": {
+        "description": "输出栅格文件路径",
+        "type": "string"
+      }
+    },
+    "required": [
+      "raster_path",
+      "class_table",
+      "output_path"
+    ],
+    "type": "object"
+  }
+}

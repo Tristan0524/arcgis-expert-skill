@@ -1,0 +1,27 @@
+{
+  "name": "clip_by_boundary",
+  "description": "使用边界文件裁剪数据Shapefile，支持多缓冲区回退策略。当精确裁剪失败时，自动使用渐进式缓冲区确保结果不为空。",
+  "inputSchema": {
+    "properties": {
+      "data_shp_path": {
+        "description": "待裁剪的数据Shapefile路径",
+        "type": "string"
+      },
+      "boundary_shp_path": {
+        "description": "边界Shapefile路径（如村界）",
+        "type": "string"
+      },
+      "output_path": {
+        "description": "输出Shapefile路径",
+        "type": "string"
+      },
+      "buffer_distances": {
+        "description": "缓冲区距离列表（默认[0.0001, 0.001]）",
+        "items": { "type": "number" },
+        "type": "array"
+      }
+    },
+    "required": ["data_shp_path", "boundary_shp_path", "output_path"],
+    "type": "object"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "fill_administrative_names",
+  "description": "使用STRtree空间索引，根据村界边界文件自动填充行政区划名称字段。通过空间匹配找到每个要素所属的行政村，并填入村名字段。",
+  "inputSchema": {
+    "properties": {
+      "data_shp": {
+        "description": "需要填充村名的数据Shapefile路径",
+        "type": "string"
+      },
+      "boundary_dir": {
+        "description": "包含各村边界.shp文件的目录路径",
+        "type": "string"
+      },
+      "name_field": {
+        "description": "目标字段名（需已存在于数据中），默认为'XZQC'",
+        "type": "string"
+      },
+      "output_path": {
+        "description": "输出路径（不指定则覆盖原文件）",
+        "type": "string"
+      }
+    },
+    "required": ["data_shp", "boundary_dir", "name_field"],
+    "type": "object"
+  }
+}

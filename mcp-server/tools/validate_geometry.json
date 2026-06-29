@@ -1,0 +1,18 @@
+{
+  "name": "validate_geometry",
+  "description": "验证并修复Shapefile中的无效几何要素。修复步骤包括：移除空几何、make_valid修复、混合类型处理、最终过滤。",
+  "inputSchema": {
+    "properties": {
+      "shp_path": {
+        "description": "输入Shapefile路径",
+        "type": "string"
+      },
+      "output_path": {
+        "description": "修复后的输出Shapefile路径",
+        "type": "string"
+      }
+    },
+    "required": ["shp_path", "output_path"],
+    "type": "object"
+  }
+}

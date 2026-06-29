@@ -1,0 +1,32 @@
+{
+  "name": "validate_field_schema",
+  "description": "验证Shapefile的字段结构是否符合预期schema。检查缺失字段、多余字段和类型不匹配问题。",
+  "inputSchema": {
+    "properties": {
+      "shp_path": {
+        "description": "Shapefile路径",
+        "type": "string"
+      },
+      "expected_fields": {
+        "description": "期望字段列表，每项格式为 {\"name\": \"FIELD_NAME\", \"type\": \"str\"}，type字段可选",
+        "items": {
+          "properties": {
+            "name": {
+              "description": "字段名",
+              "type": "string"
+            },
+            "type": {
+              "description": "期望的数据类型（可选）",
+              "type": "string"
+            }
+          },
+          "required": ["name"],
+          "type": "object"
+        },
+        "type": "array"
+      }
+    },
+    "required": ["shp_path", "expected_fields"],
+    "type": "object"
+  }
+}

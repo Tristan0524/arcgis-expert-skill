@@ -1,0 +1,31 @@
+{
+  "name": "hot_spot_analysis",
+  "description": "热点分析（Getis-Ord Gi*），识别空间聚类的高值和低值区域。",
+  "inputSchema": {
+    "properties": {
+      "shp_path": {
+        "description": "输入Shapefile路径",
+        "type": "string"
+      },
+      "field": {
+        "description": "分析字段名（数值型）",
+        "type": "string"
+      },
+      "output_path": {
+        "description": "输出Shapefile路径（含Gi, Gi_pvalue, Gi_zscore字段）",
+        "type": "string"
+      },
+      "weight_type": {
+        "description": "空间权重类型，可选 'queen'(皇后邻接) 或 'rook'(车邻接)",
+        "type": "string",
+        "default": "queen"
+      }
+    },
+    "required": [
+      "shp_path",
+      "field",
+      "output_path"
+    ],
+    "type": "object"
+  }
+}

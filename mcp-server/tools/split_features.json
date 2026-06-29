@@ -1,0 +1,26 @@
+{
+  "name": "split_features",
+  "description": "按属性字段拆分要素，将不同类别的要素分别输出为独立Shapefile。",
+  "inputSchema": {
+    "properties": {
+      "shp_path": {
+        "description": "输入Shapefile路径",
+        "type": "string"
+      },
+      "split_field": {
+        "description": "拆分字段名（分类型）",
+        "type": "string"
+      },
+      "output_dir": {
+        "description": "输出目录路径",
+        "type": "string"
+      }
+    },
+    "required": [
+      "shp_path",
+      "split_field",
+      "output_dir"
+    ],
+    "type": "object"
+  }
+}

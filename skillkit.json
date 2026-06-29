@@ -1,0 +1,18 @@
+{
+  "name": "arcgis-expert",
+  "version": "1.0.0",
+  "description": "ArcGIS/地理空间数据处理专家技能",
+  "source": "SKILL.md",
+  "references": "references/",
+  "scripts": "scripts/",
+  "mcp_server": "mcp-server/",
+  "targets": {
+    "qoder": { "format": "SKILL.md", "path": "." },
+    "cursor": { "format": "mdc", "path": "distributions/cursor" },
+    "claude": { "format": "CLAUDE.md", "path": "distributions/claude" },
+    "copilot": { "format": "markdown", "path": "distributions/copilot" }
+  },
+  "tags": ["arcgis", "gis", "geopandas", "agriculture", "shapefile", "remote-sensing", "农田管理"],
+  "author": "慧水泽田",
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "interpolate_surface",
+  "description": "空间插值，根据点数据生成连续表面栅格。支持IDW（反距离权重）、普通克里金和样条插值。",
+  "inputSchema": {
+    "properties": {
+      "points_shp": {
+        "description": "输入点Shapefile路径",
+        "type": "string"
+      },
+      "value_field": {
+        "description": "数值字段名",
+        "type": "string"
+      },
+      "output_raster": {
+        "description": "输出栅格文件路径",
+        "type": "string"
+      },
+      "method": {
+        "description": "插值方法，可选 'idw', 'kriging', 'spline'",
+        "type": "string",
+        "default": "idw"
+      },
+      "params": {
+        "description": "额外参数: idw-{power,cell_size}, kriging-{variogram_model}",
+        "type": "object"
+      }
+    },
+    "required": [
+      "points_shp",
+      "value_field",
+      "output_raster"
+    ],
+    "type": "object"
+  }
+}

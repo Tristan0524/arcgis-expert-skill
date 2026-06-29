@@ -1,0 +1,40 @@
+{
+  "name": "network_shortest_path",
+  "description": "网络最短路径分析，在线要素构建的网络上查找起终点间最短路径。",
+  "inputSchema": {
+    "properties": {
+      "lines_shp": {
+        "description": "线要素Shapefile路径（构建网络图）",
+        "type": "string"
+      },
+      "origin": {
+        "description": "起点坐标 [x, y]",
+        "items": {
+          "type": "number"
+        },
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "destination": {
+        "description": "终点坐标 [x, y]",
+        "items": {
+          "type": "number"
+        },
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "output_path": {
+        "description": "输出路径Shapefile路径（可选）",
+        "type": "string"
+      }
+    },
+    "required": [
+      "lines_shp",
+      "origin",
+      "destination"
+    ],
+    "type": "object"
+  }
+}

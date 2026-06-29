@@ -1,0 +1,35 @@
+{
+  "name": "classify_land_use",
+  "description": "对提取的特征进行分类（监督/非监督）。KMeans非监督分类：自动聚类，返回轮廓系数和CH指数。Random Forest监督分类：需提供标签字段，返回精度评估。",
+  "inputSchema": {
+    "properties": {
+      "features_path": {
+        "description": "包含特征数据的Shapefile路径",
+        "type": "string"
+      },
+      "method": {
+        "description": "分类方法",
+        "enum": ["kmeans", "random_forest"],
+        "type": "string"
+      },
+      "n_clusters": {
+        "description": "KMeans聚类数（默认4）",
+        "type": "integer"
+      },
+      "n_estimators": {
+        "description": "Random Forest树数量（默认100）",
+        "type": "integer"
+      },
+      "max_depth": {
+        "description": "Random Forest最大深度（默认10）",
+        "type": "integer"
+      },
+      "label_field": {
+        "description": "Random Forest所需的标签字段名",
+        "type": "string"
+      }
+    },
+    "required": ["features_path", "method"],
+    "type": "object"
+  }
+}

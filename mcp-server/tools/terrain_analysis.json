@@ -1,0 +1,30 @@
+{
+  "name": "terrain_analysis",
+  "description": "地形分析，支持坡度、坡向、山体阴影和等高线提取。",
+  "inputSchema": {
+    "properties": {
+      "dem_path": {
+        "description": "DEM栅格文件路径",
+        "type": "string"
+      },
+      "output_path": {
+        "description": "输出文件路径（栅格或Shapefile）",
+        "type": "string"
+      },
+      "analysis_type": {
+        "description": "分析类型，可选 'slope'(坡度), 'aspect'(坡向), 'hillshade'(山体阴影), 'contour'(等高线)",
+        "type": "string",
+        "default": "slope"
+      },
+      "params": {
+        "description": "额外参数: slope-{unit}, hillshade-{azimuth,altitude}, contour-{interval}",
+        "type": "object"
+      }
+    },
+    "required": [
+      "dem_path",
+      "output_path"
+    ],
+    "type": "object"
+  }
+}

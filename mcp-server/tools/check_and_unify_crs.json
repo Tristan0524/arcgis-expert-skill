@@ -1,0 +1,19 @@
+{
+  "name": "check_and_unify_crs",
+  "description": "检查多个Shapefile的坐标参考系统(CRS)，识别不一致问题，并可选择将所有文件统一到目标EPSG坐标系。",
+  "inputSchema": {
+    "properties": {
+      "shp_paths": {
+        "description": "Shapefile路径列表",
+        "items": { "type": "string" },
+        "type": "array"
+      },
+      "target_epsg": {
+        "description": "目标EPSG代码（如4527表示CGCS2000投影坐标系），不指定则仅检查不转换",
+        "type": "integer"
+      }
+    },
+    "required": ["shp_paths"],
+    "type": "object"
+  }
+}

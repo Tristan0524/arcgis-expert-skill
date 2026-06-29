@@ -1,0 +1,19 @@
+{
+  "name": "batch_process",
+  "description": "批量执行预定义的GIS处理工作流。支持四种工作流类型：village_clip(村级裁剪)、patch_fusion(图斑融合与标识)、village_name(行政村名称匹配填充)、quality_check(数据质量综合检查)。",
+  "inputSchema": {
+    "properties": {
+      "workflow_type": {
+        "description": "工作流类型",
+        "enum": ["village_clip", "patch_fusion", "village_name", "quality_check"],
+        "type": "string"
+      },
+      "config": {
+        "description": "工作流配置参数(JSON对象)。village_clip需要data_shp/boundary_dir/output_dir；patch_fusion需要gb_shp/yn_shp/output_path；village_name需要data_shp/boundary_dir；quality_check需要data_shp",
+        "type": "object"
+      }
+    },
+    "required": ["workflow_type", "config"],
+    "type": "object"
+  }
+}

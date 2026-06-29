@@ -1,0 +1,30 @@
+{
+  "name": "near_analysis",
+  "description": "邻近分析，计算源要素到最近目标要素的距离。",
+  "inputSchema": {
+    "properties": {
+      "source_shp": {
+        "description": "源要素Shapefile路径",
+        "type": "string"
+      },
+      "target_shp": {
+        "description": "目标要素Shapefile路径",
+        "type": "string"
+      },
+      "output_path": {
+        "description": "输出Shapefile路径（含NEAR_ID和NEAR_DIST字段）",
+        "type": "string"
+      },
+      "max_distance": {
+        "description": "最大搜索距离（可选）",
+        "type": "number"
+      }
+    },
+    "required": [
+      "source_shp",
+      "target_shp",
+      "output_path"
+    ],
+    "type": "object"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "arcgis-expert-mcp",
+  "description": "ArcGIS/地理空间数据处理MCP服务器",
+  "version": "1.0.0",
+  "command": "python",
+  "args": ["server.py"],
+  "transport": "stdio"
+}

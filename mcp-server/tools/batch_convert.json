@@ -1,0 +1,26 @@
+{
+  "name": "batch_convert",
+  "description": "批量格式转换，将目录下所有Shapefile转换为指定格式。",
+  "inputSchema": {
+    "properties": {
+      "input_dir": {
+        "description": "输入目录路径",
+        "type": "string"
+      },
+      "output_dir": {
+        "description": "输出目录路径",
+        "type": "string"
+      },
+      "target_format": {
+        "description": "目标格式，可选 'geojson', 'gpkg', 'kml'",
+        "type": "string",
+        "default": "geojson"
+      }
+    },
+    "required": [
+      "input_dir",
+      "output_dir"
+    ],
+    "type": "object"
+  }
+}

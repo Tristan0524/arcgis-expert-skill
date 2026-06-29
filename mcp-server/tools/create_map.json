@@ -1,0 +1,46 @@
+{
+  "name": "create_map",
+  "description": "创建地图可视化，支持静态专题图和交互式Web地图。",
+  "inputSchema": {
+    "properties": {
+      "shp_path": {
+        "description": "输入Shapefile路径",
+        "type": "string"
+      },
+      "field": {
+        "description": "制图字段名",
+        "type": "string"
+      },
+      "output_path": {
+        "description": "输出文件路径（.png/.jpg 或 .html）",
+        "type": "string"
+      },
+      "map_type": {
+        "description": "地图类型，'static'(静态图片) 或 'web'(交互式HTML)",
+        "type": "string",
+        "default": "static"
+      },
+      "classification": {
+        "description": "分类方法（static模式），可选 'quantiles', 'equal_interval', 'natural_breaks', 'std_mean'",
+        "type": "string",
+        "default": "quantiles"
+      },
+      "k": {
+        "description": "分类数（默认5）",
+        "type": "integer",
+        "default": 5
+      },
+      "cmap": {
+        "description": "配色方案名称（默认'YlOrRd'）",
+        "type": "string",
+        "default": "YlOrRd"
+      }
+    },
+    "required": [
+      "shp_path",
+      "field",
+      "output_path"
+    ],
+    "type": "object"
+  }
+}

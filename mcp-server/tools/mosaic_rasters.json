@@ -1,0 +1,29 @@
+{
+  "name": "mosaic_rasters",
+  "description": "栅格镶嵌，将多个栅格合并为单一输出栅格。",
+  "inputSchema": {
+    "properties": {
+      "raster_paths": {
+        "description": "输入栅格文件路径列表",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "output_path": {
+        "description": "输出栅格文件路径",
+        "type": "string"
+      },
+      "method": {
+        "description": "镶嵌方法，可选 'first', 'last', 'mean', 'min', 'max'",
+        "type": "string",
+        "default": "first"
+      }
+    },
+    "required": [
+      "raster_paths",
+      "output_path"
+    ],
+    "type": "object"
+  }
+}

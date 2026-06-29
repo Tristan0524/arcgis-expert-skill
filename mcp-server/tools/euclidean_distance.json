@@ -1,0 +1,26 @@
+{
+  "name": "euclidean_distance",
+  "description": "欧氏距离栅格，计算每个像元到最近源要素的直线距离。",
+  "inputSchema": {
+    "properties": {
+      "source_shp": {
+        "description": "源要素Shapefile路径",
+        "type": "string"
+      },
+      "template_raster": {
+        "description": "模板栅格路径（定义输出网格）",
+        "type": "string"
+      },
+      "output_path": {
+        "description": "输出距离栅格文件路径",
+        "type": "string"
+      }
+    },
+    "required": [
+      "source_shp",
+      "template_raster",
+      "output_path"
+    ],
+    "type": "object"
+  }
+}

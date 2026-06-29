@@ -1,0 +1,31 @@
+{
+  "name": "watershed_analysis",
+  "description": "流域分析，根据DEM和注水点提取流域边界。",
+  "inputSchema": {
+    "properties": {
+      "dem_path": {
+        "description": "DEM栅格文件路径",
+        "type": "string"
+      },
+      "pour_point": {
+        "description": "注水点坐标 [x, y]",
+        "items": {
+          "type": "number"
+        },
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "output_path": {
+        "description": "输出流域多边形Shapefile路径",
+        "type": "string"
+      }
+    },
+    "required": [
+      "dem_path",
+      "pour_point",
+      "output_path"
+    ],
+    "type": "object"
+  }
+}

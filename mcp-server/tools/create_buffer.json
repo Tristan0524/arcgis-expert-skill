@@ -1,0 +1,31 @@
+{
+  "name": "create_buffer",
+  "description": "创建缓冲区分析，支持圆角、平角和方角三种端点样式。",
+  "inputSchema": {
+    "properties": {
+      "shp_path": {
+        "description": "输入Shapefile路径",
+        "type": "string"
+      },
+      "distance": {
+        "description": "缓冲距离（坐标系单位）",
+        "type": "number"
+      },
+      "output_path": {
+        "description": "输出Shapefile路径",
+        "type": "string"
+      },
+      "cap_style": {
+        "description": "端点样式，可选 'round'(圆角), 'flat'(平角), 'square'(方角)",
+        "type": "string",
+        "default": "round"
+      }
+    },
+    "required": [
+      "shp_path",
+      "distance",
+      "output_path"
+    ],
+    "type": "object"
+  }
+}

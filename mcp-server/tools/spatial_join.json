@@ -1,0 +1,32 @@
+{
+  "name": "spatial_join",
+  "description": "执行空间连接操作，将两个Shapefile按空间关系合并属性。支持多种空间谓词和连接方式，自动处理字段名冲突。",
+  "inputSchema": {
+    "properties": {
+      "left_shp": {
+        "description": "左侧Shapefile路径",
+        "type": "string"
+      },
+      "right_shp": {
+        "description": "右侧Shapefile路径",
+        "type": "string"
+      },
+      "predicate": {
+        "description": "空间谓词",
+        "enum": ["intersects", "within", "contains"],
+        "type": "string"
+      },
+      "how": {
+        "description": "连接方式",
+        "enum": ["left", "inner", "right"],
+        "type": "string"
+      },
+      "output_path": {
+        "description": "输出Shapefile路径",
+        "type": "string"
+      }
+    },
+    "required": ["left_shp", "right_shp", "predicate", "how", "output_path"],
+    "type": "object"
+  }
+}

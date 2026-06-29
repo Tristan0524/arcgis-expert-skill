@@ -1,0 +1,30 @@
+{
+  "name": "dissolve_features",
+  "description": "按字段融合要素，支持聚合统计（如求和、均值等）。",
+  "inputSchema": {
+    "properties": {
+      "shp_path": {
+        "description": "输入Shapefile路径",
+        "type": "string"
+      },
+      "by_field": {
+        "description": "分组字段名",
+        "type": "string"
+      },
+      "output_path": {
+        "description": "输出Shapefile路径",
+        "type": "string"
+      },
+      "agg_fields": {
+        "description": "聚合字段字典，如 {\"area\": \"sum\", \"pop\": \"mean\"}（可选）",
+        "type": "object"
+      }
+    },
+    "required": [
+      "shp_path",
+      "by_field",
+      "output_path"
+    ],
+    "type": "object"
+  }
+}

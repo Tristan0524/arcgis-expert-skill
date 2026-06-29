@@ -1,0 +1,14 @@
+{
+  "name": "read_shapefile",
+  "description": "读取Shapefile文件，自动处理编码（支持UTF-8/GB18030/GBK/CP936），返回要素数量、坐标系、字段列表和几何类型统计信息。",
+  "inputSchema": {
+    "properties": {
+      "shp_path": {
+        "description": "Shapefile文件的完整路径（.shp文件）",
+        "type": "string"
+      }
+    },
+    "required": ["shp_path"],
+    "type": "object"
+  }
+}

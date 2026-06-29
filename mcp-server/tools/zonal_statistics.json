@@ -1,0 +1,28 @@
+{
+  "name": "zonal_statistics",
+  "description": "分区统计，计算每个多边形区域内栅格的统计值（均值、总和、标准差等）。",
+  "inputSchema": {
+    "properties": {
+      "zonal_shp": {
+        "description": "分区多边形Shapefile路径",
+        "type": "string"
+      },
+      "raster_path": {
+        "description": "输入栅格文件路径",
+        "type": "string"
+      },
+      "stats": {
+        "description": "统计类型列表，如 ['mean', 'sum', 'std']（默认: min/max/mean/std/count）",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "zonal_shp",
+      "raster_path"
+    ],
+    "type": "object"
+  }
+}

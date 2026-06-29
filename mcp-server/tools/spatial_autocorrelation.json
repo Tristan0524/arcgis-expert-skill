@@ -1,0 +1,26 @@
+{
+  "name": "spatial_autocorrelation",
+  "description": "全局空间自相关分析，计算Moran's I或Geary's C统计量。",
+  "inputSchema": {
+    "properties": {
+      "shp_path": {
+        "description": "输入Shapefile路径",
+        "type": "string"
+      },
+      "field": {
+        "description": "分析字段名（数值型）",
+        "type": "string"
+      },
+      "method": {
+        "description": "分析方法，可选 'moran'(Moran's I) 或 'geary'(Geary's C)",
+        "type": "string",
+        "default": "moran"
+      }
+    },
+    "required": [
+      "shp_path",
+      "field"
+    ],
+    "type": "object"
+  }
+}
